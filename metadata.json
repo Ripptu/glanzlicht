@@ -1,0 +1,6 @@
+{
+  "name": "Glanzlicht Gebäudereinigung",
+  "description": "Exklusive Gebäudereinigung Website mit High-End-Animationen und dunklem Farbschema, inklusive dynamischem Header, Video Hero Section und interaktiven Referenzen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
