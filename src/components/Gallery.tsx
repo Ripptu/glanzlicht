@@ -24,13 +24,13 @@ export function Gallery() {
   const y3 = useTransform(scrollYProgress, [0, 1], ["15%", "-15%"]);
 
   return (
-    <section ref={containerRef} className="py-32 md:py-48 bg-[#e6e4d9] overflow-hidden border-t border-black/5 relative">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 mb-32 relative z-10">
+    <section ref={containerRef} className="py-24 md:py-48 bg-[#e6e4d9] overflow-hidden border-t border-black/5 relative">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 mb-20 md:mb-32 relative z-10">
         <Reveal>
           <span className="text-[#0c0b0a]/60 text-xs font-medium tracking-[0.2em] uppercase mb-8 block">
             Visuelle Referenzen
           </span>
-          <h2 className="text-6xl md:text-[6rem] lg:text-[7rem] font-medium text-[#0c0b0a] leading-[0.95] tracking-tight">
+          <h2 className="text-5xl sm:text-6xl md:text-[6rem] lg:text-[7rem] font-medium text-[#0c0b0a] leading-[0.95] tracking-tight">
             Einblicke in <br />
             <span className="font-serif italic text-black/60">unsere Arbeit.</span>
           </h2>

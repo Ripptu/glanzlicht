@@ -4,13 +4,13 @@ import { Reveal } from './Reveal';
 
 export function CTASection() {
   return (
-    <section className="bg-[#e6e4d9] py-32 md:py-48 relative overflow-hidden">
+    <section className="bg-[#e6e4d9] py-24 md:py-48 relative overflow-hidden">
       {/* Background shape */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[1000px] bg-[#d9d7cc] rounded-[100%] blur-[120px] opacity-50 pointer-events-none" />
       
       <div className="max-w-5xl mx-auto px-6 lg:px-12 relative z-10 text-center flex flex-col items-center">
         <Reveal blur="12px">
-          <h2 className="text-6xl md:text-8xl lg:text-9xl font-medium text-[#0c0b0a] leading-[0.9] tracking-tighter mb-8">
+          <h2 className="text-[14vw] sm:text-[10vw] md:text-8xl lg:text-9xl font-medium text-[#0c0b0a] leading-[0.9] tracking-tighter mb-8">
             Zeit für <span className="font-serif italic text-black/60">wahre</span> <br />
             Reinheit.
           </h2>

@@ -4,7 +4,7 @@ import { Reveal } from "./Reveal";
 
 export function ContactAndFooter() {
   return (
-    <footer id="kontakt" className="bg-[#0c0b0a] pt-40 pb-12 border-t border-white/5 relative overflow-hidden">
+    <footer id="kontakt" className="bg-[#0c0b0a] pt-24 md:pt-40 pb-12 border-t border-white/5 relative overflow-hidden">
       
       {/* Background glow */}
       <div className="absolute top-0 right-0 w-[80vw] h-[80vw] bg-[#e6e4d9]/5 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
@@ -12,12 +12,12 @@ export function ContactAndFooter() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         
         {/* Contact CTA Section */}
-        <div className="flex flex-col lg:flex-row gap-20 justify-between items-start mb-40">
+        <div className="flex flex-col lg:flex-row gap-16 lg:gap-20 justify-between items-start mb-24 md:mb-40">
           <Reveal className="max-w-3xl">
             <span className="text-[#e6e4d9] text-xs font-medium tracking-[0.2em] uppercase block mb-8">
               Lassen Sie uns sprechen
             </span>
-            <h2 className="text-6xl md:text-[5.5rem] font-medium text-white leading-[0.95] tracking-tight mb-12">
+            <h2 className="text-[12vw] sm:text-6xl md:text-[5.5rem] font-medium text-white leading-[0.95] tracking-tight mb-12">
               Bereit für<br />
               <span className="font-serif italic text-[#e6e4d9] block mt-4">kompromisslose <br className="hidden md:block" />Qualität?</span>
             </h2>

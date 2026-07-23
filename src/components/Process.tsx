@@ -23,14 +23,14 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="ansatz" className="bg-[#e6e4d9] py-32 md:py-48 relative border-t border-black/5 overflow-hidden">
+    <section id="ansatz" className="bg-[#e6e4d9] py-24 md:py-48 relative border-t border-black/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-        <div className="flex flex-col md:flex-row gap-16 justify-between items-start mb-32">
+        <div className="flex flex-col md:flex-row gap-12 md:gap-16 justify-between items-start mb-24 md:mb-32">
           <Reveal className="max-w-2xl">
             <span className="text-[#0c0b0a]/60 text-xs font-medium tracking-[0.2em] uppercase mb-6 block">
               Unser Ansatz
             </span>
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-medium text-[#0c0b0a] leading-[1.05] mb-8 tracking-tight">
+            <h2 className="text-5xl md:text-6xl lg:text-7xl font-medium text-[#0c0b0a] leading-[1.05] mb-8 tracking-tight">
               Systematische <br />
               <span className="font-serif italic text-black/60">Exzellenz.</span>
             </h2>

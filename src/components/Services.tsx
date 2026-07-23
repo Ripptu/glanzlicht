@@ -35,12 +35,12 @@ export function Services() {
   const containerRef = useRef(null);
 
   return (
-    <section id="leistungen" className="bg-[#0c0b0a] py-32 md:py-48 relative border-t border-white/5" ref={containerRef}>
+    <section id="leistungen" className="bg-[#0c0b0a] py-24 md:py-48 relative border-t border-white/5" ref={containerRef}>
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         
-        <div className="flex flex-col md:flex-row justify-between items-end mb-40 gap-16">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-24 md:mb-40 gap-12 md:gap-16">
           <Reveal className="max-w-3xl">
-            <h2 className="text-5xl md:text-7xl lg:text-8xl font-medium text-white leading-[0.95] tracking-tight">
+            <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-medium text-white leading-[0.95] tracking-tight">
               Gepflegte Räume.<br />
               <span className="font-serif italic text-[#e6e4d9] block mt-4">Spürbare Klasse.</span>
             </h2>
@@ -64,7 +64,7 @@ export function Services() {
                   marginBottom: idx !== services.length - 1 ? '40vh' : '0'
                 }}
               >
-                <div className="relative overflow-hidden bg-[#161514] rounded-t-[2rem] border border-white/10 shadow-[0_-20px_40px_rgba(0,0,0,0.5)] h-[60vh] md:h-[70vh] flex flex-col justify-between p-8 md:p-16 group transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.01] origin-bottom">
+                <div className="relative overflow-hidden bg-[#161514] rounded-t-[2rem] border border-white/10 shadow-[0_-20px_40px_rgba(0,0,0,0.5)] h-[65vh] md:h-[70vh] flex flex-col justify-between p-6 sm:p-8 md:p-16 group transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.01] origin-bottom">
                   
                   {/* Background Image */}
                   <div className="absolute inset-0 z-0 overflow-hidden">
@@ -89,10 +89,10 @@ export function Services() {
                   {/* Content */}
                   <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
                     <div className="flex flex-col max-w-2xl">
-                      <h3 className="text-4xl md:text-6xl lg:text-7xl font-serif italic text-white mb-6 group-hover:text-[#e6e4d9] transition-colors duration-500 tracking-tight">
+                      <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-serif italic text-white mb-4 md:mb-6 group-hover:text-[#e6e4d9] transition-colors duration-500 tracking-tight">
                         {service.title}
                       </h3>
-                      <p className="text-white/60 font-light text-lg md:text-xl leading-relaxed group-hover:text-white/90 transition-colors duration-500">
+                      <p className="text-white/60 font-light text-base md:text-xl leading-relaxed group-hover:text-white/90 transition-colors duration-500">
                         {service.description}
                       </p>
                     </div>

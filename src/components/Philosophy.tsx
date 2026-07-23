@@ -21,11 +21,11 @@ export function Philosophy() {
   const imageY2 = useTransform(scrollYProgress, [0, 1], ["10%", "-10%"]);
 
   return (
-    <section ref={containerRef} className="bg-[#f4f2eb] py-32 md:py-48 relative overflow-hidden border-t border-black/5">
+    <section ref={containerRef} className="bg-[#f4f2eb] py-24 md:py-48 relative overflow-hidden border-t border-black/5">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         
         {/* Top visual area */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-40">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center mb-24 md:mb-40">
           <Reveal className="lg:col-span-5 flex flex-col gap-10 relative z-20">
             <span className="text-[#0c0b0a]/60 text-xs font-medium tracking-[0.2em] uppercase">
               Die Glanzlicht Philosophie

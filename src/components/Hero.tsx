@@ -43,11 +43,11 @@ export function Hero() {
               </span>
             </BlurIn>
             
-            <h1 className="text-6xl md:text-[7rem] lg:text-[8rem] font-medium leading-[0.9] text-white tracking-tighter">
-              <span className="block overflow-hidden pb-2 pr-4">
+            <h1 className="text-[12vw] sm:text-6xl md:text-[7rem] lg:text-[8rem] font-medium leading-[0.9] text-white tracking-tighter">
+              <span className="block overflow-y-clip overflow-x-visible pb-2 pr-8">
                 <SplitText text="Makellose" delay={0.8} />
               </span>
-              <span className="block font-serif italic text-[#e6e4d9] pr-4 overflow-hidden pb-4">
+              <span className="block font-serif italic text-[#e6e4d9] pr-8 overflow-y-clip overflow-x-visible pb-4">
                 <SplitText text="Sauberkeit." delay={1.0} />
               </span>
             </h1>

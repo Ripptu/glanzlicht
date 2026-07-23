@@ -16,7 +16,7 @@ const testimonials = [
 
 export function Testimonials() {
   return (
-    <section id="referenzen" className="bg-[#f4f2eb] py-32 md:py-48 relative border-t border-black/5 overflow-hidden">
+    <section id="referenzen" className="bg-[#f4f2eb] py-24 md:py-48 relative border-t border-black/5 overflow-hidden">
       {/* Background glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-white/40 rounded-full blur-[100px] pointer-events-none" />
 
@@ -33,8 +33,8 @@ export function Testimonials() {
 
           {testimonials.map((item, idx) => (
             <Reveal key={idx} delay={idx * 0.2} className="flex flex-col items-center text-center px-4 group">
-              <div className="text-7xl font-serif text-black/10 leading-none mb-6 group-hover:text-black/20 transition-colors duration-500">"</div>
-              <p className="text-2xl md:text-3xl lg:text-4xl font-serif italic text-[#0c0b0a]/90 leading-snug mb-10 max-w-lg">
+              <div className="text-6xl md:text-7xl font-serif text-black/10 leading-none mb-6 group-hover:text-black/20 transition-colors duration-500">"</div>
+              <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-serif italic text-[#0c0b0a]/90 leading-snug mb-10 max-w-lg">
                 {item.quote}
               </p>
               <div className="flex flex-col gap-2 mt-auto">

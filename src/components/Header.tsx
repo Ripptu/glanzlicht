@@ -34,7 +34,7 @@ export function Header() {
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <a href="#" className="flex items-center hover:opacity-80 transition-opacity">
-          <img src="https://s1.directupload.eu/images/260723/2ht2wtwp.webp" alt="Glanzlicht Logo" className="h-14 md:h-16 w-auto object-contain" />
+          <img src="https://s1.directupload.eu/images/260723/2ht2wtwp.webp" alt="Glanzlicht Logo" className="h-16 md:h-20 w-auto object-contain" />
         </a>
         
         <div className="hidden md:flex items-center gap-10 text-[11px] font-medium tracking-[0.25em] uppercase text-white/50">
