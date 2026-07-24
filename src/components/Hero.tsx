@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { BackgroundVideo } from "./BackgroundVideo";
 import { BlurIn } from "./BlurIn";
 import { SplitText } from "./SplitText";
@@ -6,6 +6,12 @@ import { motion, useScroll, useTransform } from "motion/react";
 
 export function Hero() {
   const containerRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768 || 'ontouchstart' in window);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"]
@@ -18,13 +24,13 @@ export function Hero() {
     <section ref={containerRef} className="h-screen w-full relative bg-[#0c0b0a] flex flex-col justify-end overflow-hidden pb-12 pt-24">
       {/* Dynamic Video Mask Reveal with Parallax */}
       <motion.div 
-        initial={{ clipPath: "inset(15% 10% 15% 10% round 32px)", filter: "grayscale(100%)", scale: 1.05 }}
-        animate={{ clipPath: "inset(0% 0% 0% 0% round 0px)", filter: "grayscale(40%)", scale: 1 }}
-        transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-        style={{ y: videoY, opacity }}
-        className="absolute inset-0 z-0 mix-blend-luminosity"
+        initial={isMobile ? { filter: "grayscale(40%)", opacity: 0.4 } : { clipPath: "inset(15% 10% 15% 10% round 32px)", filter: "grayscale(100%)", scale: 1.05 }}
+        animate={isMobile ? { filter: "grayscale(40%)", opacity: 0.4 } : { clipPath: "inset(0% 0% 0% 0% round 0px)", filter: "grayscale(40%)", scale: 1 }}
+        transition={isMobile ? { duration: 0 } : { duration: 1.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+        style={isMobile ? {} : { y: videoY, opacity }}
+        className="absolute inset-0 z-0 mix-blend-luminosity bg-[#0c0b0a]"
       >
-        <BackgroundVideo className="w-full h-full object-cover origin-center" />
+        <BackgroundVideo className="w-full h-full object-cover origin-center opacity-40 md:opacity-100" />
       </motion.div>
 
       {/* Fade Gradients */}
@@ -36,7 +42,7 @@ export function Hero() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-12 pb-12">
           
           <div className="flex flex-col gap-6 max-w-3xl">
-            <h1 className="text-[12vw] sm:text-6xl md:text-[7rem] lg:text-[8rem] font-medium leading-[0.85] text-white tracking-tighter">
+            <h1 className="text-[14vw] sm:text-6xl md:text-[7rem] lg:text-[8rem] font-medium leading-[0.85] text-white tracking-tighter">
               <span className="block overflow-y-clip overflow-x-visible pb-2 pr-8">
                 <SplitText text="Makellose" delay={0.8} />
               </span>

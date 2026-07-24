@@ -48,12 +48,12 @@ export default function App() {
   }, []);
 
   return (
-    <div className="bg-[#0c0b0a] min-h-screen selection:bg-[#e6e4d9] selection:text-[#0c0b0a]">
+    <div className="bg-[#0c0b0a] min-h-screen selection:bg-[#e6e4d9] selection:text-[#0c0b0a] overflow-x-hidden">
       <GrainOverlay />
       <Header />
       
-      {/* Content wrapper with z-index to hide the footer until scrolled */}
-      <main className="relative z-10 bg-[#0c0b0a] mb-[100vh]">
+      {/* Content wrapper with z-index to hide the footer until scrolled on desktop */}
+      <main className="relative z-10 bg-[#0c0b0a] md:mb-[100vh]">
         <Hero />
         <Process />
         <Philosophy />
@@ -63,8 +63,8 @@ export default function App() {
         <CTASection />
       </main>
 
-      {/* Sticky reveal footer */}
-      <div className="fixed bottom-0 left-0 w-full h-screen z-0">
+      {/* Sticky reveal footer (desktop only, normal flow on mobile) */}
+      <div className="relative md:fixed md:bottom-0 md:left-0 w-full md:h-screen z-0 bg-[#0c0b0a]">
         <ContactAndFooter />
       </div>
     </div>

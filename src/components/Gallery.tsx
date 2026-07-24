@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Reveal } from "./Reveal";
 
@@ -13,6 +13,12 @@ const images = [
 
 export function Gallery() {
   const containerRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768 || 'ontouchstart' in window);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"]
@@ -40,31 +46,31 @@ export function Gallery() {
       </div>
       
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 h-[1200px] overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 md:h-[1200px] overflow-hidden">
           
           {/* Column 1 */}
-          <motion.div style={{ y: y1 }} className="flex flex-col gap-8 md:gap-12">
+          <motion.div style={isMobile ? {} : { y: y1 }} className="flex flex-col gap-8 md:gap-12">
             {images.slice(0, 2).map((src, i) => (
-              <motion.div style={{ clipPath: clip1 }} key={`col1-${i}`} className="relative aspect-[3/4] w-full overflow-hidden bg-black/5 group">
-                <img src={src} alt="Referenz" className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 opacity-90 grayscale" />
+              <motion.div style={isMobile ? {} : { clipPath: clip1 }} key={`col1-${i}`} className="relative aspect-[3/4] w-full overflow-hidden bg-black/5 group">
+                <img src={src} loading="lazy" decoding="async" alt="Referenz" className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 opacity-90 grayscale" />
               </motion.div>
             ))}
           </motion.div>
 
           {/* Column 2 */}
-          <motion.div style={{ y: y2 }} className="flex flex-col gap-8 md:gap-12 mt-12 md:-mt-32">
+          <motion.div style={isMobile ? {} : { y: y2 }} className="flex flex-col gap-8 md:gap-12 md:mt-12 md:-mt-32">
             {images.slice(2, 4).map((src, i) => (
-              <motion.div style={{ clipPath: clip2 }} key={`col2-${i}`} className="relative aspect-[4/5] w-full overflow-hidden bg-black/5 group">
-                <img src={src} alt="Referenz" className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 opacity-90 grayscale" />
+              <motion.div style={isMobile ? {} : { clipPath: clip2 }} key={`col2-${i}`} className="relative aspect-[4/5] w-full overflow-hidden bg-black/5 group">
+                <img src={src} loading="lazy" decoding="async" alt="Referenz" className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 opacity-90 grayscale" />
               </motion.div>
             ))}
           </motion.div>
 
           {/* Column 3 */}
-          <motion.div style={{ y: y3 }} className="flex flex-col gap-8 md:gap-12 hidden md:flex mt-32">
+          <motion.div style={isMobile ? {} : { y: y3 }} className="flex flex-col gap-8 md:gap-12 hidden md:flex md:mt-32">
             {images.slice(4, 6).map((src, i) => (
-              <motion.div style={{ clipPath: clip3 }} key={`col3-${i}`} className="relative aspect-[3/4] w-full overflow-hidden bg-black/5 group">
-                <img src={src} alt="Referenz" className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 opacity-90 grayscale" />
+              <motion.div style={isMobile ? {} : { clipPath: clip3 }} key={`col3-${i}`} className="relative aspect-[3/4] w-full overflow-hidden bg-black/5 group">
+                <img src={src} loading="lazy" decoding="async" alt="Referenz" className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 opacity-90 grayscale" />
               </motion.div>
             ))}
           </motion.div>

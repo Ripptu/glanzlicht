@@ -55,6 +55,8 @@ export function Services() {
                   <img 
                     src={service.image} 
                     alt={service.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full aspect-[4/3] object-cover grayscale opacity-90 transition-transform duration-[2s] group-hover:scale-105 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   />
                 </div>

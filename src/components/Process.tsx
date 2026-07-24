@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Reveal } from './Reveal';
 
@@ -22,6 +22,12 @@ const steps = [
 
 export function Process() {
   const containerRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768 || 'ontouchstart' in window);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start 80%", "start 20%"]
@@ -34,7 +40,10 @@ export function Process() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         <div className="flex flex-col md:flex-row gap-12 md:gap-16 justify-between items-start mb-24 md:mb-32">
           <div className="max-w-2xl">
-            <motion.h2 style={{ clipPath }} className="text-[11vw] sm:text-6xl md:text-7xl lg:text-8xl font-medium text-[#0c0b0a] leading-[0.85] mb-8 tracking-tighter">
+            <motion.h2 
+              style={isMobile ? {} : { clipPath }} 
+              className="text-[11vw] sm:text-6xl md:text-7xl lg:text-8xl font-medium text-[#0c0b0a] leading-[0.85] mb-8 tracking-tighter"
+            >
               Systematische <br />
               <span className="font-serif italic text-black/40">Exzellenz.</span>
             </motion.h2>

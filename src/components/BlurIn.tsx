@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { cn } from "@/src/lib/utils";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 interface BlurInProps {
   children: React.ReactNode;
@@ -10,6 +10,16 @@ interface BlurInProps {
 }
 
 export function BlurIn({ children, className, delay = 0, duration = 0.6 }: BlurInProps) {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768 || 'ontouchstart' in window);
+  }, []);
+
+  if (isMobile) {
+    return <div className={cn(className)}>{children}</div>;
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, filter: "blur(10px)", y: 20 }}

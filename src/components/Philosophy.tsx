@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Reveal } from "./Reveal";
 import { motion, useScroll, useTransform } from "motion/react";
 
@@ -11,6 +11,12 @@ const principles = [
 
 export function Philosophy() {
   const containerRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768 || 'ontouchstart' in window);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"]
@@ -48,7 +54,7 @@ export function Philosophy() {
           </Reveal>
 
           <div className="lg:col-span-7 relative h-[600px] md:h-[850px] mt-12 lg:mt-0 w-full group">
-            <motion.div style={{ y: imageY1 }} className="absolute right-0 top-0 w-[85%] h-[550px] md:h-[750px] overflow-hidden bg-[#e6e4d9]">
+            <motion.div style={isMobile ? {} : { y: imageY1 }} className="absolute right-0 top-0 w-[85%] h-[550px] md:h-[750px] overflow-hidden bg-[#e6e4d9]">
               <img 
                 src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=2069&auto=format&fit=crop" 
                 alt="Clean interior architecture"
@@ -56,7 +62,7 @@ export function Philosophy() {
               />
             </motion.div>
             
-            <motion.div style={{ y: imageY2 }} className="absolute left-0 bottom-12 w-[60%] md:w-[50%] h-[350px] md:h-[500px] z-20 bg-[#e6e4d9] overflow-hidden">
+            <motion.div style={isMobile ? {} : { y: imageY2 }} className="absolute left-0 bottom-12 w-[60%] md:w-[50%] h-[350px] md:h-[500px] z-20 bg-[#e6e4d9] overflow-hidden">
               <img 
                 src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop"
                 alt="Detail cleaning"
