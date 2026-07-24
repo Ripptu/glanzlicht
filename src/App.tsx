@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { StrictMode } from "react";
+import { StrictMode, useEffect } from "react";
+import Lenis from "lenis";
 import { Hero } from "./components/Hero";
 import { Header } from "./components/Header";
 import { Services } from "./components/Services";
@@ -16,18 +17,55 @@ import { ContactAndFooter } from "./components/ContactAndFooter";
 import { GrainOverlay } from "./components/GrainOverlay";
 
 export default function App() {
+  useEffect(() => {
+    // Only init Lenis on non-touch / desktop screens for the best experience
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    let lenis: Lenis | null = null;
+    
+    if (!isMobile) {
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+      });
+
+      function raf(time: number) {
+        lenis?.raf(time);
+        requestAnimationFrame(raf);
+      }
+
+      requestAnimationFrame(raf);
+    }
+
+    return () => {
+      if (lenis) {
+        lenis.destroy();
+      }
+    };
+  }, []);
+
   return (
-    <main className="bg-[#0c0b0a] min-h-screen selection:bg-[#e6e4d9] selection:text-[#0c0b0a]">
+    <div className="bg-[#0c0b0a] min-h-screen selection:bg-[#e6e4d9] selection:text-[#0c0b0a]">
       <GrainOverlay />
       <Header />
-      <Hero />
-      <Process />
-      <Philosophy />
-      <Gallery />
-      <Testimonials />
-      <Services />
-      <CTASection />
-      <ContactAndFooter />
-    </main>
+      
+      {/* Content wrapper with z-index to hide the footer until scrolled */}
+      <main className="relative z-10 bg-[#0c0b0a] mb-[100vh]">
+        <Hero />
+        <Process />
+        <Philosophy />
+        <Gallery />
+        <Testimonials />
+        <Services />
+        <CTASection />
+      </main>
+
+      {/* Sticky reveal footer */}
+      <div className="fixed bottom-0 left-0 w-full h-screen z-0">
+        <ContactAndFooter />
+      </div>
+    </div>
   );
 }

@@ -18,21 +18,23 @@ export function Gallery() {
     offset: ["start end", "end start"]
   });
 
-  // Create extremely smooth parallax offsets for 3 columns
+  // extremely smooth parallax offsets for 3 columns
   const y1 = useTransform(scrollYProgress, [0, 1], ["10%", "-20%"]);
   const y2 = useTransform(scrollYProgress, [0, 1], ["-20%", "20%"]);
   const y3 = useTransform(scrollYProgress, [0, 1], ["15%", "-15%"]);
+  
+  // asymmetric mask based on scroll
+  const clip1 = useTransform(scrollYProgress, [0.2, 0.8], ["inset(20% 0% 20% 0%)", "inset(0% 0% 0% 0%)"]);
+  const clip2 = useTransform(scrollYProgress, [0.3, 0.9], ["inset(10% 10% 30% 10%)", "inset(0% 0% 0% 0%)"]);
+  const clip3 = useTransform(scrollYProgress, [0.1, 0.7], ["inset(30% 5% 10% 5%)", "inset(0% 0% 0% 0%)"]);
 
   return (
-    <section ref={containerRef} className="py-24 md:py-48 bg-[#e6e4d9] overflow-hidden border-t border-black/5 relative">
+    <section ref={containerRef} className="py-24 md:py-48 bg-[#e6e4d9] overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 mb-20 md:mb-32 relative z-10">
         <Reveal>
-          <span className="text-[#0c0b0a]/60 text-xs font-medium tracking-[0.2em] uppercase mb-8 block">
-            Visuelle Referenzen
-          </span>
-          <h2 className="text-5xl sm:text-6xl md:text-[6rem] lg:text-[7rem] font-medium text-[#0c0b0a] leading-[0.95] tracking-tight">
+          <h2 className="text-[11vw] sm:text-6xl md:text-[6rem] lg:text-[8rem] font-medium text-[#0c0b0a] leading-[0.85] tracking-tighter">
             Einblicke in <br />
-            <span className="font-serif italic text-black/60">unsere Arbeit.</span>
+            <span className="font-serif italic text-black/40">unsere Arbeit.</span>
           </h2>
         </Reveal>
       </div>
@@ -43,30 +45,27 @@ export function Gallery() {
           {/* Column 1 */}
           <motion.div style={{ y: y1 }} className="flex flex-col gap-8 md:gap-12">
             {images.slice(0, 2).map((src, i) => (
-              <div key={`col1-${i}`} className="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-black/5 group">
-                <img src={src} alt="Referenz" className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 opacity-80 grayscale group-hover:grayscale-0 group-hover:opacity-100" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#e6e4d9]/80 via-transparent to-transparent opacity-80" />
-              </div>
+              <motion.div style={{ clipPath: clip1 }} key={`col1-${i}`} className="relative aspect-[3/4] w-full overflow-hidden bg-black/5 group">
+                <img src={src} alt="Referenz" className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 opacity-90 grayscale" />
+              </motion.div>
             ))}
           </motion.div>
 
           {/* Column 2 */}
           <motion.div style={{ y: y2 }} className="flex flex-col gap-8 md:gap-12 mt-12 md:-mt-32">
             {images.slice(2, 4).map((src, i) => (
-              <div key={`col2-${i}`} className="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-black/5 group">
-                <img src={src} alt="Referenz" className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 opacity-80 grayscale group-hover:grayscale-0 group-hover:opacity-100" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#e6e4d9]/80 via-transparent to-transparent opacity-80" />
-              </div>
+              <motion.div style={{ clipPath: clip2 }} key={`col2-${i}`} className="relative aspect-[4/5] w-full overflow-hidden bg-black/5 group">
+                <img src={src} alt="Referenz" className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 opacity-90 grayscale" />
+              </motion.div>
             ))}
           </motion.div>
 
           {/* Column 3 */}
           <motion.div style={{ y: y3 }} className="flex flex-col gap-8 md:gap-12 hidden md:flex mt-32">
             {images.slice(4, 6).map((src, i) => (
-              <div key={`col3-${i}`} className="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-black/5 group">
-                <img src={src} alt="Referenz" className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 opacity-80 grayscale group-hover:grayscale-0 group-hover:opacity-100" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#e6e4d9]/80 via-transparent to-transparent opacity-80" />
-              </div>
+              <motion.div style={{ clipPath: clip3 }} key={`col3-${i}`} className="relative aspect-[3/4] w-full overflow-hidden bg-black/5 group">
+                <img src={src} alt="Referenz" className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 opacity-90 grayscale" />
+              </motion.div>
             ))}
           </motion.div>
 
