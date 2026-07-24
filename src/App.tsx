@@ -19,7 +19,8 @@ import { GrainOverlay } from "./components/GrainOverlay";
 export default function App() {
   useEffect(() => {
     // Only init Lenis on non-touch / desktop screens for the best experience
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    // We check both width and touch capability to be safe.
+    const isMobile = window.innerWidth < 1024 || 'ontouchstart' in window;
     let lenis: Lenis | null = null;
     
     if (!isMobile) {
